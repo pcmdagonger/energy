@@ -1,0 +1,95 @@
+EnergyPlus, Copyright (c) 1996-present, The Board of Trustees of the University of Illinois, The Regents of the University of California, through Lawrence Berkeley National Laboratory (subject to receipt of any required approvals from the U.S. Dept. of Energy), Oak Ridge National Laboratory, managed by UT-Battelle, Alliance for Energy Innovation, LLC, and other contributors. All rights reserved.
+
+NOTICE: This Software was developed under funding from the U.S. Department of Energy and the U.S. Government consequently retains certain rights. As such, the U.S. Government has been granted for itself and others acting on its behalf a paid-up, nonexclusive, irrevocable, worldwide license in the Software to reproduce, distribute copies to the public, prepare derivative works, and perform publicly and display publicly, and to permit others to do so.
+
+Redistribution and use in source and binary forms, with or without modification, are permitted provided that the following conditions are met:
+
+(1) Redistributions of source code must retain the above copyright notice, this list of conditions and the following disclaimer.
+
+(2) Redistributions in binary form must reproduce the above copyright notice, this list of conditions and the following disclaimer in the documentation and/or other materials provided with the distribution.
+
+(3) Neither the name of the University of California, Lawrence Berkeley National Laboratory, the University of Illinois, U.S. Dept. of Energy nor the names of its contributors may be used to endorse or promote products derived from this software without specific prior written permission.
+
+(4) Use of EnergyPlus(TM) Name. If Licensee (i) distributes the software in stand-alone form without changes from the version obtained under this License, or (ii) Licensee makes a reference solely to the software portion of its product, Licensee must refer to the software as "EnergyPlus version X" software, where "X" is the version number Licensee obtained under this License and may not use a different name for the software. Except as specifically required in this Section (4), Licensee shall not use in a company name, a product name, in advertising, publicity, or other promotional activities any name, trade name, trademark, logo, or other designation of "EnergyPlus", "E+", "e+" or confusingly similar designation, without the U.S. Department of Energy's prior written consent.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT OWNER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+
+NOTICE
+======
+
+@idfkit/engine
+
+This package bundles, in WebAssembly form, EnergyPlus version 26.1.0 software
+and data files derived from it:
+
+  assets/energyplus.js-26.1.wasm   EnergyPlus version 26.1.0 software, compiled
+                                   to WebAssembly with Emscripten
+  assets/energyplus.js             Emscripten loader glue for the above
+  assets/expandobjects.wasm        The ExpandObjects (HVACTemplate) preprocessor
+                                   distributed with EnergyPlus version 26.1.0
+                                   software, compiled from Fortran to
+                                   WebAssembly with flang
+  assets/expandobjects.js          Emscripten loader glue for the above
+  assets/Energy+.idd               Input Data Dictionary from EnergyPlus
+                                   version 26.1.0 software
+  assets/Energy+.schema.epJSON     epJSON schema from EnergyPlus version 26.1.0
+                                   software
+  assets/datasets/                 Reference datasets from EnergyPlus version
+                                   26.1.0 software
+  assets/transition/               Report-variable transition tables from
+                                   EnergyPlus version 26.1.0 software
+
+EnergyPlus is Copyright (c) 1996-present, The Board of Trustees of the
+University of Illinois, The Regents of the University of California, through
+Lawrence Berkeley National Laboratory (subject to receipt of any required
+approvals from the U.S. Dept. of Energy), Oak Ridge National Laboratory,
+managed by UT-Battelle, Alliance for Energy Innovation, LLC, and other
+contributors. All rights reserved.
+
+The complete EnergyPlus license, reproduced verbatim, is in the file
+LICENSE.txt included in this package. Redistribution of these files is subject
+to the conditions stated there.
+
+This package is NOT affiliated with, endorsed by, or sponsored by the National
+Renewable Energy Laboratory (NREL), the U.S. Department of Energy, or any other
+EnergyPlus copyright holder. The names "EnergyPlus", "E+" and "e+" are used
+here solely to identify the software this package bundles, as required by
+section (4) of the EnergyPlus license, and not as part of this package's name
+or branding.
+
+The remainder of this package -- the loader, worker, ExpandObjects bindings and
+output parsers under dist/ -- is Copyright (c) idfkit contributors and is
+licensed under the MIT License; see the file LICENSE.
+
+
+MIT License
+
+Copyright (c) 2026 idfkit contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+---
+
+NOTE: The MIT License above covers only the loader, worker, ExpandObjects
+bindings and output parsers authored in this repository. The WebAssembly
+binaries and data files they load are published separately as
+@idfkit/engine-assets, are derived from EnergyPlus, and are licensed
+separately; see LICENSE-EnergyPlus.txt, THIRD_PARTY_NOTICES and NOTICE in
+that package.
