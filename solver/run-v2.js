@@ -29,7 +29,7 @@ function extract(eso) {
     const line = lines[i];
     if (!line.includes("!Hourly")) continue;
     const id = Number(line.split(",")[0]);
-    if (line.includes("Surface Outside Face Temperature [C]")) defs.set(id, 2);
+    if (/Surface (Inside|Outside) Face Temperature \[C\]/.test(line)) defs.set(id, 2);
     if (line.includes("Zone Ideal Loads Supply Air Total Cooling Energy [J]"))
       defs.set(id, 0);
     if (line.includes("Zone Ideal Loads Supply Air Total Heating Energy [J]"))

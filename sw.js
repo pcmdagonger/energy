@@ -1,18 +1,22 @@
-const CACHE="cryosky-energy-0596e5184a7a8223",FILES=["/energy/","/energy/assets/charts-9RKUi3hf.js","/energy/assets/export-C-_FKbNY.js","/energy/assets/html2canvas.esm-QH1iLAAe.js","/energy/assets/index-C7mU50Nr.css","/energy/assets/index-CXCIVHh0.js","/energy/assets/index.es-LUxLeOzr.js","/energy/assets/jetbrains-mono-latin-500-normal-BWZEU5yA.woff2","/energy/assets/jetbrains-mono-latin-500-normal-DNWG5JNy.woff","/energy/assets/jetbrains-mono-latin-700-normal-BYuf6tUa.woff2","/energy/assets/jetbrains-mono-latin-700-normal-TgaEE9cx.woff","/energy/assets/jspdf.es.min-CFMwry7E.js","/energy/assets/purify.es-C5sFdLyp.js","/energy/assets/react-D4onbRYb.js","/energy/assets/three-CmXW13Zw.js","/energy/atlas.bin","/energy/icon-192.png","/energy/icon-512.png","/energy/manifest.webmanifest","/energy/mark.svg","/energy/solver/core.bin","/energy/solver/dictionary.bin","/energy/solver/energyplus.js","/energy/solver/fluids.bin","/energy/solver/glycol.bin","/energy/solver/hashes.json","/energy/solver/licenses.txt","/energy/solver/run.js","/energy/terrain.bin"];
+const CACHE="cryosky-energy-e1f81530d282ebfb",FILES=["/energy/","/energy/assets/charts-9RKUi3hf.js","/energy/assets/export-BgEP4KTO.js","/energy/assets/html2canvas.esm-QH1iLAAe.js","/energy/assets/index-BUpVP91G.css","/energy/assets/index-CNRK-YO6.js","/energy/assets/index.es-BpEJbQnc.js","/energy/assets/jetbrains-mono-latin-500-normal-BWZEU5yA.woff2","/energy/assets/jetbrains-mono-latin-500-normal-DNWG5JNy.woff","/energy/assets/jetbrains-mono-latin-700-normal-BYuf6tUa.woff2","/energy/assets/jetbrains-mono-latin-700-normal-TgaEE9cx.woff","/energy/assets/jspdf.es.min-BogulaSZ.js","/energy/assets/purify.es-C5sFdLyp.js","/energy/assets/react-D4onbRYb.js","/energy/assets/three-HcnSftCf.js","/energy/atlas-v2.bin","/energy/icon-192.png","/energy/icon-512.png","/energy/manifest.webmanifest","/energy/mark.svg","/energy/solver/core.bin","/energy/solver/dictionary.bin","/energy/solver/energyplus.js","/energy/solver/fluids.bin","/energy/solver/glycol.bin","/energy/solver/hashes.json","/energy/solver/licenses.txt","/energy/solver/run-v2.js","/energy/terrain.bin"];
 const allowed = new Set(FILES);
 async function precache() {
   const cache = await caches.open(CACHE);
   await Promise.all(
     FILES.map(async (path) => {
-      const res = await fetch(path, {
-        cache: path === "/energy/" ? "no-cache" : "default",
+      const url = path === "/energy/" ? path + "?release=" + CACHE : path;
+      const res = await fetch(url, {
+        cache: "no-cache",
         credentials: "same-origin",
         redirect: "error",
       });
       if (!res.ok) throw Error("HTTP " + res.status + " " + path);
       if (path === "/energy/") {
         const html = await res.clone().text();
-        if (!html.includes('id="root"') || !html.includes("CryoSky"))
+        if (
+          !html.includes('id="root"') ||
+          !html.includes('content="' + CACHE + '"')
+        )
           throw Error("Unexpected application document");
       } else if (res.headers.get("content-type")?.includes("text/html"))
         throw Error("Unexpected HTML for " + path);
@@ -58,7 +62,11 @@ self.addEventListener("fetch", (e) => {
       if (req.mode === "navigate") {
         // Allow a cached start when the network stalls.
         try {
-          return await fetch(req,{signal:AbortSignal.timeout(5000)});
+          const response = await fetch(req, {
+            signal: AbortSignal.timeout(5000),
+          });
+          if (response.ok) return response;
+          return (await cache.match("/energy/")) || response;
         } catch {
           return (await cache.match("/energy/")) || Response.error();
         }
